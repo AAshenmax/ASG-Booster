@@ -1,0 +1,260 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 94.1%;
+    --radius: 0.75rem;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Gaming UI Enhancements */
+@layer components {
+  .neon-glow {
+    box-shadow: 
+      0 0 5px theme('colors.blue.400'),
+      0 0 20px theme('colors.blue.400'),
+      0 0 35px theme('colors.blue.400'),
+      0 0 40px theme('colors.blue.400');
+  }
+  
+  .neon-glow-green {
+    box-shadow: 
+      0 0 5px theme('colors.green.400'),
+      0 0 20px theme('colors.green.400'),
+      0 0 35px theme('colors.green.400');
+  }
+  
+  .neon-glow-purple {
+    box-shadow: 
+      0 0 5px theme('colors.purple.400'),
+      0 0 20px theme('colors.purple.400'),
+      0 0 35px theme('colors.purple.400');
+  }
+  
+  .gaming-card {
+    @apply bg-black/20 backdrop-blur-sm border border-gray-500/30 rounded-lg;
+    transition: all 0.3s ease;
+  }
+  
+  .gaming-card:hover {
+    @apply border-blue-500/50;
+    transform: translateY(-2px);
+  }
+  
+  .gaming-button {
+    @apply relative overflow-hidden;
+    background: linear-gradient(45deg, theme('colors.blue.600'), theme('colors.purple.600'));
+    transition: all 0.3s ease;
+  }
+  
+  .gaming-button:hover {
+    background: linear-gradient(45deg, theme('colors.blue.700'), theme('colors.purple.700'));
+    box-shadow: 0 0 20px theme('colors.blue.500/50');
+  }
+  
+  .gaming-button:active {
+    transform: scale(0.98);
+  }
+  
+  /* Progress bar animations */
+  .progress-glow {
+    box-shadow: 0 0 10px currentColor;
+  }
+  
+  /* Pulse animation for active states */
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 5px currentColor, 0 0 20px currentColor;
+    }
+    50% {
+      box-shadow: 0 0 10px currentColor, 0 0 30px currentColor, 0 0 40px currentColor;
+    }
+  }
+  
+  .pulse-glow {
+    animation: pulse-glow 2s infinite;
+  }
+  
+  /* FPS Counter styling */
+  .fps-counter {
+    @apply fixed top-4 right-4 z-50 bg-black/80 backdrop-blur-sm rounded-lg px-3 py-2;
+    border: 1px solid theme('colors.green.500/50');
+    box-shadow: 0 0 15px theme('colors.green.400/30');
+  }
+  
+  /* Gradient text effects */
+  .gradient-text-blue {
+    background: linear-gradient(45deg, theme('colors.blue.400'), theme('colors.cyan.400'));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .gradient-text-gaming {
+    background: linear-gradient(45deg, theme('colors.blue.400'), theme('colors.purple.400'), theme('colors.pink.400'));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Tab styling enhancements */
+  .gaming-tabs {
+    @apply bg-black/20 backdrop-blur-sm;
+    border: 1px solid theme('colors.gray.500/30');
+  }
+  
+  /* Custom scrollbar for gaming theme */
+  .gaming-scroll::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  .gaming-scroll::-webkit-scrollbar-track {
+    @apply bg-gray-800/50 rounded-full;
+  }
+  
+  .gaming-scroll::-webkit-scrollbar-thumb {
+    @apply bg-blue-600/70 rounded-full;
+    border: 2px solid transparent;
+  }
+  
+  .gaming-scroll::-webkit-scrollbar-thumb:hover {
+    @apply bg-blue-500/90;
+  }
+  
+  /* Performance indicator colors */
+  .perf-excellent { @apply text-green-400 border-green-400; }
+  .perf-good { @apply text-blue-400 border-blue-400; }
+  .perf-average { @apply text-yellow-400 border-yellow-400; }
+  .perf-poor { @apply text-red-400 border-red-400; }
+  
+  /* Boost button special effects */
+  .boost-button {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .boost-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+  }
+  
+  .boost-button:hover::before {
+    left: 100%;
+  }
+  
+  /* Card hover effects */
+  .system-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .system-card:hover {
+    transform: translateY(-4px) scale(1.02);
+  }
+  
+  /* Temperature warning animations */
+  @keyframes temp-warning {
+    0%, 100% { 
+      color: theme('colors.orange.400');
+    }
+    50% { 
+      color: theme('colors.red.500');
+    }
+  }
+  
+  .temp-warning {
+    animation: temp-warning 1.5s infinite;
+  }
+  
+  /* Loading spinner for boost process */
+  @keyframes boost-spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+  .boost-loading {
+    animation: boost-spin 1s linear infinite;
+  }
+}
+
+/* Mobile responsiveness improvements */
+@media (max-width: 768px) {
+  .gaming-card {
+    @apply mx-2;
+  }
+  
+  .fps-counter {
+    @apply top-2 right-2 text-sm px-2 py-1;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .gaming-card {
+    @apply border-white/50;
+  }
+  
+  .neon-glow, .neon-glow-green, .neon-glow-purple {
+    box-shadow: none;
+    @apply border-2 border-current;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .gaming-card,
+  .gaming-button,
+  .system-card {
+    transition: none;
+  }
+  
+  .pulse-glow,
+  .temp-warning,
+  .boost-loading {
+    animation: none;
+  }
+}
